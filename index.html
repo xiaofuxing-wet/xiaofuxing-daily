@@ -553,20 +553,26 @@
                 <div class="card-head">
                     <div>
                         <div class="card-index">通用基础 · 02</div>
-                        <h3 class="card-title">常用麦克劳林展开</h3>
+                        <h3 class="card-title">常用泰勒展开（12项）</h3>
                     </div>
                     <label class="check-label"><input class="review-check" type="checkbox">今日已背</label>
                 </div>
                 <div class="card-body">
                     <div class="formula-block formula-grid">
-                        <p>$e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$</p>
-                        <p>$\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$</p>
-                        <p>$\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$</p>
-                        <p>$\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$</p>
-                        <p>$\dfrac{1}{1-x}=1+x+x^2+x^3+\cdots$</p>
-                        <p>$(1+x)^\alpha=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\cdots$</p>
+                        <p><strong>1. 指数</strong><br>$e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots+\dfrac{x^n}{n!}+o(x^n)$</p>
+                        <p><strong>2. 正弦</strong><br>$\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots+(-1)^n\dfrac{x^{2n+1}}{(2n+1)!}+o(x^{2n+1})$</p>
+                        <p><strong>3. 余弦</strong><br>$\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots+(-1)^n\dfrac{x^{2n}}{(2n)!}+o(x^{2n})$</p>
+                        <p><strong>4. 对数</strong><br>$\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots+(-1)^{n-1}\dfrac{x^n}{n}+o(x^n)$</p>
+                        <p><strong>5. 幂函数</strong><br>$(1+x)^\alpha=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\dfrac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+\cdots$</p>
+                        <p><strong>6. 正切</strong><br>$\tan x=x+\dfrac{x^3}{3}+\dfrac{2x^5}{15}+o(x^5)$</p>
+                        <p><strong>7. 反正切</strong><br>$\arctan x=x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots+(-1)^n\dfrac{x^{2n+1}}{2n+1}+o(x^{2n+1})$</p>
+                        <p><strong>8. 反正弦</strong><br>$\arcsin x=x+\dfrac{x^3}{6}+\dfrac{3x^5}{40}+\dfrac{5x^7}{112}+o(x^7)$</p>
+                        <p><strong>9. 反余弦</strong><br>$\arccos x=\dfrac{\pi}{2}-\arcsin x$</p>
+                        <p><strong>10. 正割</strong><br>$\sec x=1+\dfrac{x^2}{2}+\dfrac{5x^4}{24}+\dfrac{61x^6}{720}+o(x^6)$</p>
+                        <p><strong>11. 几何级数</strong><br>$\dfrac{1}{1-x}=1+x+x^2+\cdots+x^n+o(x^n)$</p>
+                        <p><strong>12. 交错几何级数</strong><br>$\dfrac{1}{1+x}=1-x+x^2-\cdots+(-1)^nx^n+o(x^n)$</p>
                     </div>
-                    <p class="note">使用展开式时，要同时注意展开点、所需阶数和余项。</p>
+                    <p class="note">记忆规律：奇函数只含奇次项；偶函数只含偶次项。求极限时按抵消程度展开到够用的阶数。</p>
                 </div>
             </article>
 
@@ -661,19 +667,6 @@
                         </section>
                     </div>
 
-                    <div class="identity-list">
-                        <div class="formula-block">
-                            <p><strong>反正切倒数恒等式</strong></p>
-                            <p>$x>0$：$$\arctan x=\frac{\pi}{2}-\arctan\frac1x$$</p>
-                            <p>$x<0$：$$\arctan x=-\frac{\pi}{2}-\arctan\frac1x$$</p>
-                        </div>
-                        <div class="formula-block">
-                            <p><strong>做题直接套（$k>0$）</strong></p>
-                            <p>$x\to+\infty$：$$\arctan(kx)=\frac{\pi}{2}-\frac1{kx}+o\!\left(\frac1x\right)$$</p>
-                            <p>$x\to-\infty$：$$\arctan(kx)=-\frac{\pi}{2}-\frac1{kx}+o\!\left(\frac1x\right)$$</p>
-                        </div>
-                        <p class="note">看到 $x\to\pm\infty$ 的反正切差式：先用倒数恒等式把无穷远变成 $1/x\to0$，再用 $\arctan u\sim u$。</p>
-                    </div>
                 </div>
             </article>
         </section>
