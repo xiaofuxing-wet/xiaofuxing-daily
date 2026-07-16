@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff7fb">
+    <title>小福星每日必背</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #2f2d38;
+            background: #fff7fb;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+            letter-spacing: 0;
+        }
+
+        button, select, input { font: inherit; }
+
+        .app-header {
+            background: #fff;
+            border-bottom: 1px solid #f0dce7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner, main {
+            width: min(920px, calc(100% - 28px));
+            margin: 0 auto;
+        }
+
+        .header-inner {
+            padding: 18px 0 14px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #5d3f63;
+            font-size: 1.5rem;
+        }
+
+        .date {
+            color: #8a7788;
+            font-size: 0.86rem;
+            white-space: nowrap;
+        }
+
+        .progress-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .progress-track {
+            height: 8px;
+            overflow: hidden;
+            background: #f1e6ed;
+            border-radius: 4px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: #d66b8f;
+            transition: width 0.25s ease;
+        }
+
+        .progress-text {
+            color: #746174;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .toolbar label {
+            color: #786777;
+            font-size: 0.9rem;
+        }
+
+        .chapter-select {
+            min-width: 150px;
+            border: 1px solid #ddc7d5;
+            border-radius: 6px;
+            color: #5d3f63;
+            background: #fffafd;
+            padding: 8px 10px;
+        }
+
+        main { padding: 22px 0 48px; }
+
+        .chapter-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .chapter-heading h2 {
+            margin: 0;
+            color: #4e4855;
+            font-size: 1.15rem;
+        }
+
+        .chapter-heading span {
+            color: #968591;
+            font-size: 0.84rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .memory-card {
+            position: relative;
+            min-width: 0;
+            height: 310px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #ead9e3;
+            border-left: 5px solid #d66b8f;
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: 0 6px 18px rgba(87, 58, 76, 0.07);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            cursor: zoom-in;
+        }
+
+        .memory-card:hover { transform: translateY(-2px); }
+
+        .card-scale {
+            position: absolute;
+            top: 64px;
+            left: 0;
+            width: 680px;
+            padding: 24px;
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        .mini-card-heading {
+            position: absolute;
+            inset: 0 0 auto 0;
+            z-index: 3;
+            height: 64px;
+            padding: 9px 58px 8px 10px;
+            border-bottom: 1px solid #eadce5;
+            background: #fffafd;
+        }
+
+        .mini-card-chapter {
+            overflow: hidden;
+            color: #9a7185;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mini-card-title {
+            display: -webkit-box;
+            overflow: hidden;
+            margin-top: 3px;
+            color: #473d46;
+            font-size: 0.88rem;
+            font-weight: 800;
+            line-height: 1.25;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .mini-check-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 8px;
+            border: 1px solid #e1cbd8;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #705e6b;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .mini-review-check {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            accent-color: #c7557e;
+        }
+
+        .memory-card:nth-child(3n+2) { border-left-color: #6c8f8a; }
+        .memory-card:nth-child(3n) { border-left-color: #8672aa; }
+
+        .memory-card.done {
+            opacity: 0.46;
+            box-shadow: none;
+        }
+
+        .memory-card.done .card-body { filter: grayscale(0.65); }
+
+        .card-body { min-width: 0; }
+
+        .card-head {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: start;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .card-index {
+            color: #a27188;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .card-title {
+            margin: 0;
+            color: #3c3742;
+            font-size: 1.08rem;
+        }
+
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #796775;
+            cursor: pointer;
+            font-size: 0.86rem;
+            white-space: nowrap;
+        }
+
+        .review-check {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #c7557e;
+            cursor: pointer;
+        }
+
+        .formula-block {
+            overflow-x: auto;
+            padding: 11px 12px;
+            margin: 10px 0;
+            background: #fbf8fa;
+            border-left: 3px solid #dac1d0;
+            line-height: 1.9;
+        }
+
+        .formula-block p { margin: 4px 0; }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 12px;
+        }
+
+        .note {
+            margin: 10px 0 0;
+            color: #6e6470;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .axis-scroll {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 12px 0 4px;
+        }
+
+        .axis-title {
+            color: #7b6472;
+            font-size: 0.88rem;
+            margin: 14px 0 0;
+        }
+
+        .math-axis {
+            min-width: 590px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            position: relative;
+            margin: 38px 20px 50px;
+        }
+
+        .math-axis.three {
+            min-width: 430px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .math-axis::before {
+            content: "";
+            position: absolute;
+            left: 4%;
+            right: 1%;
+            top: 0;
+            height: 3px;
+            background: #4a4650;
+        }
+
+        .math-axis::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: -6px;
+            width: 11px;
+            height: 11px;
+            border-top: 3px solid #4a4650;
+            border-right: 3px solid #4a4650;
+            transform: rotate(45deg);
+        }
+
+        .axis-point {
+            position: relative;
+            text-align: center;
+        }
+
+        .axis-point::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -7px;
+            width: 3px;
+            height: 17px;
+            background: #4a4650;
+            transform: translateX(-50%);
+        }
+
+        .axis-label {
+            display: block;
+            padding-top: 18px;
+            white-space: nowrap;
+        }
+
+        .gap-note {
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            width: 100%;
+            color: #b75076;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            display: none;
+            color: #806f7b;
+            text-align: center;
+            padding: 42px 0;
+        }
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 20px;
+        }
+
+        .graph-item {
+            min-width: 0;
+            padding-top: 12px;
+            border-top: 2px solid #eadce5;
+        }
+
+        .graph-item h4 {
+            margin: 0 0 8px;
+            color: #594655;
+            font-size: 1rem;
+        }
+
+        .graph-canvas {
+            display: block;
+            width: 100%;
+            height: 180px;
+            background: #fffcfe;
+        }
+
+        .graph-meta {
+            margin: 9px 0 0;
+            color: #665d68;
+            font-size: 0.84rem;
+            line-height: 1.65;
+        }
+
+        .identity-list {
+            margin-top: 18px;
+            padding-top: 4px;
+        }
+
+        .detail-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(53, 40, 51, 0.58);
+        }
+
+        .detail-modal.open { display: flex; }
+
+        .detail-dialog {
+            width: min(820px, 100%);
+            max-height: calc(100vh - 36px);
+            overflow: hidden;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 22px 60px rgba(48, 33, 44, 0.25);
+        }
+
+        .detail-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 54px;
+            padding: 9px 14px;
+            border-bottom: 1px solid #eadce5;
+            background: #fffafd;
+        }
+
+        .detail-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #654f5e;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .detail-close {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            background: transparent;
+            color: #705f6c;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .detail-body {
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
+            padding: 22px;
+        }
+
+        .expanded-content {
+            width: auto;
+            padding: 0;
+        }
+
+        .expanded-content > .card-head .check-label { display: none; }
+
+        @media (max-width: 640px) {
+            .header-inner, main { width: min(100% - 20px, 920px); }
+            .title-row { align-items: flex-start; }
+            h1 { font-size: 1.3rem; }
+            .date { white-space: normal; text-align: right; max-width: 110px; }
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .memory-card { height: 270px; }
+            .formula-grid { grid-template-columns: 1fr; }
+            .graph-grid { grid-template-columns: 1fr; }
+            .detail-modal { padding: 8px; }
+            .detail-dialog { max-height: calc(100vh - 16px); }
+            .detail-body { max-height: calc(100vh - 70px); padding: 16px 13px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="title-row">
+                <h1>小福星每日必背</h1>
+                <div class="date" id="today"></div>
+            </div>
+            <div class="progress-row">
+                <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+                <div class="progress-text" id="progress-text">今日已背 0/0</div>
+            </div>
+            <div class="toolbar">
+                <label for="chapter-filter">章节</label>
+                <select class="chapter-select" id="chapter-filter">
+                    <option value="all">全部章节</option>
+                    <option value="通用基础">通用基础</option>
+                    <option value="第一章 函数·极限·连续">第一章 函数·极限·连续</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="chapter-heading">
+            <h2 id="chapter-title">通用基础</h2>
+            <span>每天睡前过一遍</span>
+        </div>
+
+        <section class="cards" id="cards">
+            <article class="memory-card" data-id="general-taylor" data-chapter="通用基础">
+                <div class="card-head">
+                    <div>
+                        <div class="card-index">通用基础 · 01</div>
+                        <h3 class="card-title">泰勒公式</h3>
+                    </div>
+                    <label class="check-label"><input class="review-check" type="checkbox">今日已背</label>
+                </div>
+                <div class="card-body">
+                    <div class="formula-block">
+                        <p><strong>泰勒公式（佩亚诺余项）</strong></p>
+                        <p>$$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\big((x-x_0)^n\big)$$</p>
+                        <p><strong>麦克劳林公式（令 $x_0=0$）</strong></p>
+                        <p>$$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^k+o(x^n)$$</p>
+                    </div>
+                    <div class="formula-block">
+                        <p><strong>拉格朗日余项</strong></p>
+                        <p>$$R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$$</p>
+                        <p>$\xi$ 介于 $x$ 与 $x_0$ 之间。</p>
+                    </div>
+                    <p class="note">佩亚诺余项适合求极限和判断阶数；拉格朗日余项适合估计误差。</p>
+                </div>
+            </article>
+
+            <article class="memory-card" data-id="common-expansions" data-chapter="通用基础">
+                <div class="card-head">
+                    <div>
+                        <div class="card-index">通用基础 · 02</div>
+                        <h3 class="card-title">常用麦克劳林展开</h3>
+                    </div>
+                    <label class="check-label"><input class="review-check" type="checkbox">今日已背</label>
+                </div>
+                <div class="card-body">
+                    <div class="formula-block formula-grid">
+                        <p>$e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$</p>
+                        <p>$\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$</p>
+                        <p>$\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$</p>
+                        <p>$\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$</p>
+                        <p>$\dfrac{1}{1-x}=1+x+x^2+x^3+\cdots$</p>
+                        <p>$(1+x)^\alpha=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\cdots$</p>
+                    </div>
+                    <p class="note">使用展开式时，要同时注意展开点、所需阶数和余项。</p>
+                </div>
+            </article>
+
+            <article class="memory-card" data-id="equivalent-infinitesimals" data-chapter="通用基础">
+                <div class="card-head">
+                    <div>
+                        <div class="card-index">通用基础 · 03</div>
+                        <h3 class="card-title">常用等价无穷小与数轴记忆</h3>
+                    </div>
+                    <label class="check-label"><input class="review-check" type="checkbox">今日已背</label>
+                </div>
+                <div class="card-body">
+                    <p class="axis-title">当 $x\to0^+$ 时，相邻两点的距离都约为 $\dfrac16x^3$：</p>
+                    <div class="axis-scroll">
+                        <div class="math-axis">
+                            <div class="axis-point"><span class="axis-label">$\arctan x$</span><span class="gap-note">$\sim\frac16x^3$</span></div>
+                            <div class="axis-point"><span class="axis-label">$\sin x$</span><span class="gap-note">$\sim\frac16x^3$</span></div>
+                            <div class="axis-point"><span class="axis-label">$x$</span><span class="gap-note">$\sim\frac16x^3$</span></div>
+                            <div class="axis-point"><span class="axis-label">$\arcsin x$</span><span class="gap-note">$\sim\frac16x^3$</span></div>
+                            <div class="axis-point"><span class="axis-label">$\tan x$</span></div>
+                        </div>
+                    </div>
+                    <div class="formula-block formula-grid">
+                        <p>$\arcsin x=x+\dfrac16x^3+o(x^3)$</p>
+                        <p>$\tan x=x+\dfrac13x^3+o(x^3)$</p>
+                        <p>$\sin x=x-\dfrac16x^3+o(x^3)$</p>
+                        <p>$\arctan x=x-\dfrac13x^3+o(x^3)$</p>
+                    </div>
+
+                    <p class="axis-title">当 $x\to0$ 时，两侧与 $x$ 的距离都约为 $\dfrac12x^2$：</p>
+                    <div class="axis-scroll">
+                        <div class="math-axis three">
+                            <div class="axis-point"><span class="axis-label">$\ln(1+x)$</span><span class="gap-note">$\sim\frac12x^2$</span></div>
+                            <div class="axis-point"><span class="axis-label">$x$</span><span class="gap-note">$\sim\frac12x^2$</span></div>
+                            <div class="axis-point"><span class="axis-label">$e^x-1$</span></div>
+                        </div>
+                    </div>
+                    <div class="formula-block formula-grid">
+                        <p>$e^x-1=x+\dfrac12x^2+o(x^2)$</p>
+                        <p>$\ln(1+x)=x-\dfrac12x^2+o(x^2)$</p>
+                    </div>
+
+                    <div class="formula-block formula-grid">
+                        <p>$\sin x\sim x$</p><p>$\tan x\sim x$</p>
+                        <p>$\arcsin x\sim x$</p><p>$\arctan x\sim x$</p>
+                        <p>$e^x-1\sim x$</p><p>$\ln(1+x)\sim x$</p>
+                        <p>$\sqrt[n]{1+x}-1\sim\dfrac{x}{n}\quad(n\in\mathbb N^+)$</p>
+                    </div>
+                    <p class="axis-title"><strong>额外必背</strong></p>
+                    <div class="formula-block formula-grid">
+                        <p>$\ln\!\left(x+\sqrt{1+x^2}\right)\sim x$</p>
+                        <p>$\sqrt{1+x}-\sqrt{1-x}\sim x$</p>
+                        <p>$e^x-\cos x\sim x$</p>
+                        <p>$1-\cos x\sim\dfrac12x^2$</p>
+                        <p>$(1+x)^a-1\sim ax\quad(a\in\mathbb R,\ a\ne0)$</p>
+                        <p>$\sqrt{1+x}-1\sim\dfrac12x$</p>
+                        <p>$a^x-1\sim x\ln a\quad(a>0,\ a\ne1)$</p>
+                    </div>
+                    <p class="note">等价无穷小可在乘除结构中直接替换；遇到加减结构，要保留更高阶项。</p>
+                </div>
+            </article>
+
+            <article class="memory-card" data-id="inverse-trig-graphs" data-chapter="第一章 函数·极限·连续">
+                <div class="card-head">
+                    <div>
+                        <div class="card-index">第一章 函数·极限·连续 · 01</div>
+                        <h3 class="card-title">四个反三角函数的图像与性质</h3>
+                    </div>
+                    <label class="check-label"><input class="review-check" type="checkbox">今日已背</label>
+                </div>
+                <div class="card-body">
+                    <div class="graph-grid">
+                        <section class="graph-item">
+                            <h4>$y=\arcsin x$</h4>
+                            <canvas class="graph-canvas" data-graph="arcsin" aria-label="反正弦函数图像"></canvas>
+                            <p class="graph-meta">定义域：$[-1,1]$<br>值域：$[-\pi/2,\pi/2]$<br>递增，奇函数</p>
+                        </section>
+                        <section class="graph-item">
+                            <h4>$y=\arccos x$</h4>
+                            <canvas class="graph-canvas" data-graph="arccos" aria-label="反余弦函数图像"></canvas>
+                            <p class="graph-meta">定义域：$[-1,1]$<br>值域：$[0,\pi]$<br>递减，非奇非偶</p>
+                        </section>
+                        <section class="graph-item">
+                            <h4>$y=\arctan x$</h4>
+                            <canvas class="graph-canvas" data-graph="arctan" aria-label="反正切函数图像"></canvas>
+                            <p class="graph-meta">定义域：$\mathbb R$<br>值域：$(-\pi/2,\pi/2)$<br>递增，奇函数；渐近线 $y=\pm\pi/2$</p>
+                        </section>
+                        <section class="graph-item">
+                            <h4>$y=\mathrm{arccot}\,x$</h4>
+                            <canvas class="graph-canvas" data-graph="arccot" aria-label="反余切函数图像"></canvas>
+                            <p class="graph-meta">定义域：$\mathbb R$<br>值域：$(0,\pi)$<br>递减，非奇非偶；渐近线 $y=0,\pi$</p>
+                        </section>
+                    </div>
+
+                    <div class="identity-list">
+                        <div class="formula-block">
+                            <p><strong>反正切倒数恒等式</strong></p>
+                            <p>$x>0$：$$\arctan x=\frac{\pi}{2}-\arctan\frac1x$$</p>
+                            <p>$x<0$：$$\arctan x=-\frac{\pi}{2}-\arctan\frac1x$$</p>
+                        </div>
+                        <p class="note">看到 $x\to\pm\infty$ 的反正切差式：先用倒数恒等式把无穷远变成 $1/x\to0$，再用 $\arctan u\sim u$。</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <div class="empty-state" id="empty-state">这个章节还没有每日必背内容。</div>
+    </main>
+
+    <div class="detail-modal" id="detail-modal" aria-hidden="true">
+        <div class="detail-dialog" role="dialog" aria-modal="true" aria-label="每日必背卡片详情">
+            <div class="detail-toolbar">
+                <label class="detail-check-label">
+                    <input class="review-check" id="detail-check" type="checkbox">今日已背
+                </label>
+                <button class="detail-close" id="detail-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="detail-body" id="detail-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const storageKey = 'xiaofuxing-daily-review';
+        const cardsContainer = document.getElementById('cards');
+        const cards = Array.from(document.querySelectorAll('.memory-card'));
+        const chapterFilter = document.getElementById('chapter-filter');
+        const detailModal = document.getElementById('detail-modal');
+        const detailBody = document.getElementById('detail-body');
+        const detailCheck = document.getElementById('detail-check');
+        let activeCard = null;
+
+        function getShanghaiDate() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
+        }
+
+        function loadTodayState() {
+            const today = getShanghaiDate();
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey));
+                if (saved && saved.date === today && Array.isArray(saved.checked)) {
+                    return { date: today, checked: saved.checked };
+                }
+            } catch (error) {
+                console.log('今日打卡记录将重新开始');
+            }
+            return { date: today, checked: [] };
+        }
+
+        let state = loadTodayState();
+
+        const graphConfigs = {
+            arcsin: {
+                xMin: -1.25, xMax: 1.25, yMin: -1.8, yMax: 1.8,
+                domainMin: -1, domainMax: 1, fn: Math.asin, asymptotes: [],
+                xTicks: [{value: -1, label: '-1'}, {value: 1, label: '1'}],
+                yTicks: [{value: -Math.PI / 2, label: '-π/2'}, {value: Math.PI / 2, label: 'π/2'}],
+                points: [
+                    {x: -1, y: -Math.PI / 2, label: '(-1,-π/2)', dx: 6, dy: -7},
+                    {x: 1, y: Math.PI / 2, label: '(1,π/2)', dx: -58, dy: 15}
+                ]
+            },
+            arccos: {
+                xMin: -1.25, xMax: 1.25, yMin: -0.25, yMax: 3.4,
+                domainMin: -1, domainMax: 1, fn: Math.acos, asymptotes: [],
+                xTicks: [{value: -1, label: '-1'}, {value: 1, label: '1'}],
+                yTicks: [{value: Math.PI / 2, label: 'π/2'}, {value: Math.PI, label: 'π'}],
+                points: [
+                    {x: -1, y: Math.PI, label: '(-1,π)', dx: 7, dy: 15},
+                    {x: 1, y: 0, label: '(1,0)', dx: -42, dy: -8}
+                ]
+            },
+            arctan: {
+                xMin: -5, xMax: 5, yMin: -1.9, yMax: 1.9,
+                domainMin: -5, domainMax: 5, fn: Math.atan,
+                asymptotes: [-Math.PI / 2, Math.PI / 2],
+                xTicks: [{value: -1, label: '-1'}, {value: 1, label: '1'}],
+                yTicks: [{value: -Math.PI / 2, label: '-π/2'}, {value: Math.PI / 2, label: 'π/2'}],
+                points: []
+            },
+            arccot: {
+                xMin: -5, xMax: 5, yMin: -0.25, yMax: 3.4,
+                domainMin: -5, domainMax: 5,
+                fn: x => Math.PI / 2 - Math.atan(x),
+                asymptotes: [0, Math.PI],
+                xTicks: [{value: -1, label: '-1'}, {value: 1, label: '1'}],
+                yTicks: [{value: Math.PI / 2, label: 'π/2'}, {value: Math.PI, label: 'π'}],
+                points: []
+            }
+        };
+
+        function drawInverseGraph(canvas) {
+            const config = graphConfigs[canvas.dataset.graph];
+            const width = Math.max(240, Math.round(canvas.clientWidth));
+            const height = 180;
+            const ratio = window.devicePixelRatio || 1;
+            canvas.width = width * ratio;
+            canvas.height = height * ratio;
+            const context = canvas.getContext('2d');
+            context.scale(ratio, ratio);
+
+            const px = x => (x - config.xMin) / (config.xMax - config.xMin) * width;
+            const py = y => height - (y - config.yMin) / (config.yMax - config.yMin) * height;
+
+            context.clearRect(0, 0, width, height);
+            context.font = '11px Microsoft YaHei, sans-serif';
+            context.fillStyle = '#665d68';
+            context.strokeStyle = '#a99da6';
+            context.lineWidth = 1;
+
+            const xAxisY = py(0);
+            const yAxisX = px(0);
+            if (config.yMin <= 0 && config.yMax >= 0) {
+                context.beginPath();
+                context.moveTo(0, xAxisY); context.lineTo(width - 6, xAxisY);
+                context.lineTo(width - 12, xAxisY - 4);
+                context.moveTo(width - 6, xAxisY); context.lineTo(width - 12, xAxisY + 4);
+                context.stroke();
+                context.fillText('x', width - 11, xAxisY - 8);
+            }
+            if (config.xMin <= 0 && config.xMax >= 0) {
+                context.beginPath();
+                context.moveTo(yAxisX, height); context.lineTo(yAxisX, 6);
+                context.lineTo(yAxisX - 4, 12);
+                context.moveTo(yAxisX, 6); context.lineTo(yAxisX + 4, 12);
+                context.stroke();
+                context.fillText('y', yAxisX + 7, 12);
+            }
+
+            config.xTicks.forEach(tick => {
+                const x = px(tick.value);
+                context.beginPath();
+                context.moveTo(x, xAxisY - 4); context.lineTo(x, xAxisY + 4);
+                context.stroke();
+                context.textAlign = 'center';
+                context.fillText(tick.label, x, xAxisY + 15);
+            });
+            config.yTicks.forEach(tick => {
+                const y = py(tick.value);
+                context.beginPath();
+                context.moveTo(yAxisX - 4, y); context.lineTo(yAxisX + 4, y);
+                context.stroke();
+                context.textAlign = 'right';
+                context.fillText(tick.label, yAxisX - 7, y + 4);
+            });
+            context.textAlign = 'left';
+            if (config.yMin <= 0 && config.yMax >= 0) {
+                const originLabelY = xAxisY > height - 18 ? xAxisY - 7 : xAxisY + 14;
+                context.fillText('O', yAxisX + 5, originLabelY);
+            }
+
+            context.save();
+            context.setLineDash([5, 5]);
+            context.strokeStyle = '#b7a5b2';
+            config.asymptotes.forEach(value => {
+                context.beginPath();
+                context.moveTo(0, py(value));
+                context.lineTo(width, py(value));
+                context.stroke();
+            });
+            context.restore();
+
+            context.beginPath();
+            context.lineWidth = 3;
+            context.strokeStyle = '#c7557e';
+            const samples = 240;
+            for (let i = 0; i <= samples; i += 1) {
+                const x = config.domainMin + (config.domainMax - config.domainMin) * i / samples;
+                const y = config.fn(x);
+                if (i === 0) context.moveTo(px(x), py(y));
+                else context.lineTo(px(x), py(y));
+            }
+            context.stroke();
+
+            config.points.forEach(point => {
+                const x = px(point.x);
+                const y = py(point.y);
+                context.beginPath();
+                context.fillStyle = '#c7557e';
+                context.arc(x, y, 3.5, 0, Math.PI * 2);
+                context.fill();
+                context.fillStyle = '#665d68';
+                context.textAlign = 'left';
+                context.fillText(point.label, x + point.dx, y + point.dy);
+            });
+        }
+
+        function drawInverseGraphs(root = document) {
+            root.querySelectorAll('.graph-canvas').forEach(drawInverseGraph);
+        }
+
+        function saveState() {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+        }
+
+        function prepareCardPreviews() {
+            cards.forEach(card => {
+                const scaleLayer = document.createElement('div');
+                scaleLayer.className = 'card-scale';
+                while (card.firstChild) scaleLayer.appendChild(card.firstChild);
+                card.appendChild(scaleLayer);
+
+                const miniHeading = document.createElement('div');
+                miniHeading.className = 'mini-card-heading';
+                miniHeading.innerHTML = `
+                    <div class="mini-card-chapter">${card.dataset.chapter}</div>
+                    <div class="mini-card-title">${card.querySelector('.card-title').textContent}</div>
+                `;
+                card.appendChild(miniHeading);
+
+                const miniLabel = document.createElement('label');
+                miniLabel.className = 'mini-check-label';
+                miniLabel.innerHTML = '<input class="mini-review-check" type="checkbox">已背';
+                miniLabel.addEventListener('click', event => event.stopPropagation());
+                card.appendChild(miniLabel);
+
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `打开${card.querySelector('.card-title').textContent}`);
+                card.addEventListener('click', () => openCardDetail(card));
+                card.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openCardDetail(card);
+                    }
+                });
+            });
+        }
+
+        function layoutCardPreviews() {
+            cards.forEach(card => {
+                const scaleLayer = card.querySelector('.card-scale');
+                if (!scaleLayer || card.style.display === 'none') return;
+                scaleLayer.style.transform = 'none';
+                const scale = Math.min(
+                    card.clientWidth / 680,
+                    (card.clientHeight - 64) / Math.max(scaleLayer.scrollHeight, 1)
+                );
+                scaleLayer.style.transform = `scale(${scale})`;
+            });
+        }
+
+        function setCardDone(card, checked) {
+            card.classList.toggle('done', checked);
+            card.querySelector('.review-check').checked = checked;
+            card.querySelector('.mini-review-check').checked = checked;
+            state.checked = cards
+                .filter(item => item.classList.contains('done'))
+                .map(item => item.dataset.id);
+            saveState();
+            sortCards();
+            updateProgress();
+            if (activeCard === card) detailCheck.checked = checked;
+        }
+
+        function openCardDetail(card) {
+            activeCard = card;
+            const expanded = card.querySelector('.card-scale').cloneNode(true);
+            expanded.className = 'expanded-content';
+            expanded.style.transform = '';
+            expanded.style.width = '';
+            detailBody.replaceChildren(expanded);
+            detailCheck.checked = card.classList.contains('done');
+            detailModal.classList.add('open');
+            detailModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            drawInverseGraphs(detailBody);
+            document.getElementById('detail-close').focus();
+        }
+
+        function closeCardDetail() {
+            detailModal.classList.remove('open');
+            detailModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            const cardToFocus = activeCard;
+            activeCard = null;
+            detailBody.replaceChildren();
+            cardToFocus?.focus();
+        }
+
+        function updateProgress() {
+            const visibleCards = cards.filter(card => card.style.display !== 'none');
+            const completed = visibleCards.filter(card => card.classList.contains('done')).length;
+            const total = visibleCards.length;
+            const percent = total ? completed / total * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-text').textContent = `今日已背 ${completed}/${total}`;
+        }
+
+        function sortCards() {
+            const ordered = [...cards].sort((a, b) =>
+                Number(a.classList.contains('done')) - Number(b.classList.contains('done'))
+            );
+            ordered.forEach(card => cardsContainer.appendChild(card));
+            requestAnimationFrame(layoutCardPreviews);
+        }
+
+        function applyChapterFilter() {
+            const selected = chapterFilter.value;
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const visible = selected === 'all' || card.dataset.chapter === selected;
+                card.style.display = visible ? '' : 'none';
+                if (visible) visibleCount += 1;
+            });
+            document.getElementById('chapter-title').textContent = selected === 'all' ? '全部章节' : selected;
+            document.getElementById('empty-state').style.display = visibleCount ? 'none' : 'block';
+            updateProgress();
+            requestAnimationFrame(layoutCardPreviews);
+        }
+
+        prepareCardPreviews();
+
+        cards.forEach(card => {
+            const checkbox = card.querySelector('.review-check');
+            const miniCheckbox = card.querySelector('.mini-review-check');
+            const isDone = state.checked.includes(card.dataset.id);
+            checkbox.checked = isDone;
+            miniCheckbox.checked = isDone;
+            card.classList.toggle('done', isDone);
+
+            miniCheckbox.addEventListener('change', () => setCardDone(card, miniCheckbox.checked));
+        });
+
+        chapterFilter.addEventListener('change', applyChapterFilter);
+        detailCheck.addEventListener('change', () => {
+            if (activeCard) setCardDone(activeCard, detailCheck.checked);
+        });
+        document.getElementById('detail-close').addEventListener('click', closeCardDetail);
+        detailModal.addEventListener('click', event => {
+            if (event.target === detailModal) closeCardDetail();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && detailModal.classList.contains('open')) closeCardDetail();
+        });
+        document.getElementById('today').textContent = state.date;
+        sortCards();
+        applyChapterFilter();
+
+        window.addEventListener('load', () => {
+            if (typeof renderMathInElement !== 'undefined') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+            drawInverseGraphs();
+            requestAnimationFrame(layoutCardPreviews);
+        });
+        window.addEventListener('resize', () => {
+            drawInverseGraphs();
+            requestAnimationFrame(layoutCardPreviews);
+        });
+    </script>
+</body>
+</html>
